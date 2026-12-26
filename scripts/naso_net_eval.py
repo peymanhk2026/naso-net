@@ -59,7 +59,7 @@ def parse_args():
                    default=r"D:\PLOS ONE\naso_net_results\eval")
     p.add_argument("--backbone", type=str, default="resnet",
                    choices=["resnet", "light"])
-    p.add_argument("--target_size", type=int, default=90)
+    p.add_argument("--target_size", type=int, default=128)
     p.add_argument("--window", type=int, default=45)
     p.add_argument("--mode", type=str, default="evaluate",
                    choices=["evaluate", "predict", "ablation", "saliency"])

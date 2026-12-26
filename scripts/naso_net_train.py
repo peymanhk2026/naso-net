@@ -97,8 +97,8 @@ def parse_args():
     p.add_argument("--backbone", type=str, default="resnet",
                    choices=["resnet", "light"],
                    help="'resnet' = ResNet50 (paper), 'light' = lightweight CNN")
-    p.add_argument("--target_size", type=int, default=90,
-                   help="Resize frames to NxN (paper uses 90)")
+    p.add_argument("--target_size", type=int, default=128,
+                   help="Resize frames to NxN (final model: 128)")
     p.add_argument("--window", type=int, default=45,
                    help="Temporal sliding window length (frames sampled per seq)")
     p.add_argument("--batch_size", type=int, default=8,
