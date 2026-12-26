@@ -112,11 +112,11 @@ Weights for all 10 folds are archived on Zenodo: https://doi.org/10.5281/zenodo.
 
 ### Baseline Comparisons (128×128, no augmentation)
 
-| Model | Acc (%) [95% CI] | AUC (%) [95% CI] | F1 | Fold AUC σ |
-|---|---|---|---|---|
-| ResNet50 + Mean Pool | 74.6 [66.5, 79.5] | 75.4 [68.4, 84.7] | 72.7 | 0.115 |
-| ResNet50 + LSTM | 68.7 [61.9, 75.2] | 71.7 [64.6, 79.5] | 68.3 | 0.132 |
-| **Naso-Net (ResNet50 + WMV)** | **76.8 [69.6, 83.4]** | **77.5 [70.7, 85.2]** | **74.8** | **0.094** |
+| Model | Acc (%) [95% CI] | Sensitivity (%) [95% CI] | Specificity (%) [95% CI] | AUC (%) [95% CI] | F1 | Fold AUC σ |
+|---|---|---|---|---|---|---|
+| ResNet50 + Mean Pool | 74.6 [66.5, 79.5] | 66.1 [60.7, 71.0] | 83.4 [79.0, 87.2] | 75.4 [68.4, 84.7] | 72.7 | 0.115 |
+| ResNet50 + LSTM | 68.7 [61.9, 75.2] | 65.9 [60.6, 70.9] | 71.7 [66.2, 76.5] | 71.7 [64.6, 79.5] | 68.3 | 0.132 |
+| **Naso-Net (ResNet50 + WMV)** | **76.8 [69.6, 83.4]** | **67.3 [62.0, 72.2]** | **86.8 [82.5, 90.2]** | **77.5 [70.7, 85.2]** | **74.8** | **0.094** |
 
 ### ResNet50 vs Naso-Net (sequence-level)
 
@@ -160,5 +160,7 @@ Weights for all 10 folds are archived on Zenodo: https://doi.org/10.5281/zenodo.
 
 ## Contact
 
-For questions, data access requests, or collaboration inquiries, please contact the corresponding author:
+For questions or collaboration inquiries, please contact the corresponding author:
 - **Miles J. Pfaff, MD** — mpfaff@hs.uci.edu
+
+For access to the de-identified video dataset (non-commercial research, subject to a data use agreement and IRB approval): CHOC Research Committee — van.hoang1@choc.org

@@ -20,11 +20,13 @@ Naso-Net is a sequence-level deep learning model built on a **time-distributed R
 
 **Key results** (10-fold patient-wise cross-validation, 128×128, no augmentation):
 
-| Model | Acc (%) [95% CI] | AUC (%) [95% CI] | F1 | Fold AUC sigma |
-|-------|-------------------|------------------|----|----------------|
-| ResNet50 + Mean Pool | 74.6 [66.5, 79.5] | 75.4 [68.4, 84.7] | 72.7 | 0.115 |
-| ResNet50 + LSTM | 68.7 [61.9, 75.2] | 71.7 [64.6, 79.5] | 68.3 | 0.132 |
-| **Naso-Net (ResNet50 + WMV)** | **76.8 [69.6, 83.4]** | **77.5 [70.7, 85.2]** | **74.8** | **0.094** |
+| Model | Acc (%) [95% CI] | Sensitivity (%) [95% CI] | Specificity (%) [95% CI] | AUC (%) [95% CI] | F1 | Fold AUC sigma |
+|-------|-------------------|------------------|------------------|------------------|----|----------------|
+| ResNet50 + Mean Pool | 74.6 [66.5, 79.5] | 66.1 [60.7, 71.0] | 83.4 [79.0, 87.2] | 75.4 [68.4, 84.7] | 72.7 | 0.115 |
+| ResNet50 + LSTM | 68.7 [61.9, 75.2] | 65.9 [60.6, 70.9] | 71.7 [66.2, 76.5] | 71.7 [64.6, 79.5] | 68.3 | 0.132 |
+| **Naso-Net (ResNet50 + WMV)** | **76.8 [69.6, 83.4]** | **67.3 [62.0, 72.2]** | **86.8 [82.5, 90.2]** | **77.5 [70.7, 85.2]** | **74.8** | **0.094** |
+
+Positive class = closed VPP. Confidence intervals are 1,000-iteration patient-level bootstrap intervals on pooled out-of-fold predictions.
 
 **ResNet50 vs Naso-Net** (sequence-level, 128×128, no augmentation):
 
@@ -156,7 +158,7 @@ python scripts/naso_net_eval.py
 python scripts/ablation_resolution_augmentation.py
 ```
 
-Runs a grid of {90×90, 128×128, 160×160} × {none, conservative, moderate} augmentation configurations.
+Runs a grid of {128×128, 160×160} × {none, conservative, moderate} augmentation configurations.
 
 ### Baseline Comparison
 
@@ -176,7 +178,7 @@ The dataset consists of 24 NP video clips from 24 pediatric patients (629 tempor
 - Trained model weights for all 10 folds (Zenodo, DOI 10.5281/zenodo.25578464; folds 1–2 also via Git LFS)
 - All training and evaluation scripts
 
-**Controlled access:** Requests for the de-identified video data for research purposes may be directed to the corresponding author, subject to institutional data use agreement and IRB approval.
+**Controlled access:** Researchers interested in the de-identified video dataset for non-commercial research purposes may contact the CHOC Research Committee (van.hoang1@choc.org). Access will be granted subject to execution of an institutional data use agreement and IRB approval from the requesting institution.
 
 ---
 
