@@ -70,8 +70,8 @@ naso-net/
 │       └── VPI2-4_sequence-jmin.json
 │
 ├── weights/
-│   ├── naso_net_fold1.weights.h5       # Best weights, fold 1 (5 MB)
-│   └── naso_net_fold2.weights.h5       # Best weights, fold 2 (5 MB)
+│   ├── naso_net_fold1.weights.h5       # Git LFS copy, fold 1 (see "Trained Weights")
+│   └── naso_net_fold2.weights.h5       # Git LFS copy, fold 2 (see "Trained Weights")
 │
 └── results/
   └── frame_weight_analysis.png       # Frame weight visualization
@@ -107,6 +107,8 @@ pip install -r requirements.txt
    python scripts/extract_sequences.py
    ```
 
+**Class definition (used throughout code, README, Model Card and manuscript):** positive = closed VPP (`pos_*` folders, label 1); negative = open VPP (`neg_*` folders, label 0). The model output is the probability of a closed VPP.
+
 The expected data layout after extraction:
 ```
 extracted_sequences/
@@ -130,6 +132,14 @@ Key training parameters (configurable in script):
 - Max epochs: 60, early stopping patience: 15
 - Learning rate: 1e-3 with OneCycleLR
 - Cross-validation: 10-fold patient-wise (GroupKFold)
+
+### Trained Weights
+
+Weights for all 10 cross-validation folds are archived on Zenodo:
+
+**https://doi.org/10.5281/zenodo.25578464** (files `naso_net_fold1.weights.h5` … `naso_net_fold10.weights.h5`, CC-BY-4.0, MD5 checksums listed on the record).
+
+The weights use the Naso-Net architecture (ResNet50 + WMV, 128×128, window = 45) and load with `build_naso_net_resnet()` followed by `load_weights()`. The `weights/` folder in this repository holds Git LFS copies of folds 1–2 only.
 
 ### Evaluation
 
@@ -160,7 +170,7 @@ The dataset consists of 24 NP video clips from 24 pediatric patients (629 tempor
 
 **What is included in this repository:**
 - Expert annotation files (JSON) with temporal keyframes and bounding boxes
-- Trained model weights for reproducibility
+- Trained model weights for all 10 folds (Zenodo, DOI 10.5281/zenodo.25578464; folds 1–2 also via Git LFS)
 - All training and evaluation scripts
 
 **Controlled access:** Requests for the de-identified video data for research purposes may be directed to the corresponding author, subject to institutional data use agreement and IRB approval.

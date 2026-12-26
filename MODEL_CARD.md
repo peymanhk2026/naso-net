@@ -72,6 +72,10 @@ Input: (batch, 45, H, W, 3) — 45-frame temporal window
 - **Grouping variable**: Patient ID (ensures no patient appears in both train and test)
 - **Random seed**: 42
 
+### Released Weights
+
+Weights for all 10 folds are archived on Zenodo: https://doi.org/10.5281/zenodo.25578464 (CC-BY-4.0). They use the Naso-Net architecture (128×128, window=45) and load with `build_naso_net_resnet()` + `load_weights()`.
+
 ### Data Augmentation (when applied)
 
 | Level | Rotation | Brightness | Contrast | Zoom | Flip |
@@ -88,7 +92,7 @@ Input: (batch, 45, H, W, 3) — 45-frame temporal window
 |---|---|
 | Patients | 24 |
 | Total frames | 93,315 |
-| Temporal sequences | 629 (322 closed, 307 open) |
+| Temporal sequences | 629 (322 closed = positive, label 1; 307 open = negative, label 0) |
 | Frame rate | 25 fps |
 | Center | Single tertiary academic children's hospital |
 | Video type | Nasopharyngoscopy (NP) |
@@ -140,6 +144,7 @@ Input: (batch, 45, H, W, 3) — 45-frame temporal window
 
 - **Single-center data**: Model was trained and validated on data from one pediatric hospital. Generalization to other centers, patient populations, or endoscope hardware has not been tested.
 - **Small sample size**: 24 patients / 629 sequences. Performance metrics have wide confidence intervals.
+- **Checkpoint selection on the held-out fold**: Per-fold checkpoints were chosen by validation AUC on the held-out test fold (no separate inner validation split), so the reported cross-validated metrics may be optimistically biased.
 - **Binary classification only**: The model predicts open vs. closed; it does not characterize closure patterns (coronal, sagittal, circular) or degree of closure.
 - **No audio integration**: Only visual frames are analyzed; speech audio is not used.
 
