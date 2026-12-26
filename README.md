@@ -1,11 +1,14 @@
 # Naso-Net: Automated Detection of Velopharyngeal Port Dynamics from Nasopharyngoscopy Videos Using Deep Learning
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25578464-blue.svg)](https://doi.org/10.5281/zenodo.25578464)
 
 This repository contains the source code, annotations, and trained model weights for **Naso-Net**, a temporal-aware convolutional neural network for automated prediction of velopharyngeal port (VPP) closure status from nasopharyngoscopy (NP) video clips.
 
 > **Paper**: *Automated detection of velopharyngeal port dynamics from nasopharyngoscopy videos using deep learning*  
 > PLOS ONE (2026)
+
+> **Trained weights (all 10 folds):** https://doi.org/10.5281/zenodo.25578464 — see [Trained Weights](#trained-weights).
 
 ---
 
@@ -190,6 +193,18 @@ If you use this code or data, please cite:
           and Pfaff, Miles J.},
   journal={PLOS ONE},
   year={2026}
+}
+```
+
+If you use the trained weights, please also cite the Zenodo record:
+
+```bibtex
+@misc{kassani2026nasonetweights,
+  title={Naso-Net fold weights},
+  author={Hosseinzadeh Kassani, Peyman},
+  year={2026},
+  publisher={Zenodo},
+  doi={10.5281/zenodo.25578464}
 }
 ```
 
