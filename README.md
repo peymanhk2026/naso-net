@@ -90,7 +90,7 @@ naso-net/
 ### Installation
 
 ```bash
-git clone https://github.com/peyman-HK/naso-net.git
+git clone https://github.com/peymanhk2026/naso-net.git
 cd naso-net
 pip install -r requirements.txt
 ```
