@@ -56,8 +56,8 @@ DATA_DIR   = r"D:\PLOS ONE\VPI case videos\extracted_sequences"
 MODEL_DIR  = Path(r"D:\PLOS ONE\naso_net_results\ablation_res_aug")
 OUTPUT_DIR = Path(r"D:\PLOS ONE\naso_net_results")
 
-TARGET_SIZE = 160          # Best-performing resolution
-AUG_NAME   = "none"        # Best-performing augmentation
+TARGET_SIZE = 160          # Resolution of the analyzed ablation configuration
+AUG_NAME   = "none"        # Augmentation of the analyzed ablation configuration
 WINDOW     = 45
 LR         = 1e-3
 N_FOLDS    = 10
