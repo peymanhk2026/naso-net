@@ -1,8 +1,8 @@
 """
 VPI Sequence Extraction Script
 ================================
-Extracts contiguous positive (VPI) and negative sequences from videos
-based on annotation keyframes. Each sequence gets its own folder named
+Extracts contiguous positive (closed VPP, label 1) and negative (open VPP,
+label 0) sequences from videos based on annotation keyframes. Each sequence gets its own folder named
 by frame range, e.g.:
 
   extracted_sequences/

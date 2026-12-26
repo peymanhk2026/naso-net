@@ -673,7 +673,7 @@ def main():
         f.write("Ablation Study: Resolution x Augmentation\n")
         f.write(f"{'='*70}\n")
         f.write(f"Backbone: {args.backbone}\n")
-        f.write(f"Window: {args.window} frames (~{args.window/30:.1f}s at 30fps)\n")
+        f.write(f"Window: {args.window} frames (~{args.window/25:.1f}s at 25fps)\n")
         f.write(f"Folds: {args.folds} | Epochs: {args.epochs} | "
                 f"LR: {args.lr} | Seed: {args.seed}\n")
         f.write(f"No horizontal flips in any configuration.\n\n")

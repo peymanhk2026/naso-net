@@ -3,8 +3,8 @@ VPI Frame Extraction Script
 ============================
 Reads annotation JSON files, matches them to video files (.mp4),
 determines FPS from framesCount/duration, extracts all frames,
-and classifies them as positive/negative based on the 'enabled' field
-in annotation keyframes.
+and classifies them as positive (closed VPP) / negative (open VPP) based on
+the 'enabled' field in annotation keyframes.
 
 Frames are cropped to the annotated bounding box (removes black borders).
 
