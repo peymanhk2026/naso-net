@@ -18,7 +18,8 @@ Training:
   - Patient-wise K-fold cross-validation (addresses Reviewer 1 concern
     about label leakage — no patient in both train and test)
   - Binary cross-entropy loss, Adam optimizer
-  - Data augmentation: rotation, brightness, contrast (no horizontal
+  - Optional data augmentation (--augment none|conservative|moderate; default
+    none = final model): rotation, brightness, contrast (no horizontal
     flips per reviewer concern about anatomy laterality)
   - Adjustable temporal sliding window (default 45 frames ~1.8s at 25 fps)
 
@@ -113,6 +114,9 @@ def parse_args():
     p.add_argument("--activation", type=str, default="gelu",
                    choices=["gelu", "relu"],
                    help="Activation function (paper optimal: gelu)")
+    p.add_argument("--augment", type=str, default="none",
+                   choices=["none", "conservative", "moderate"],
+                   help="Training augmentation policy (final model: none)")
     return p.parse_args()
 
 
@@ -175,8 +179,16 @@ def load_dataset(data_dir: str):
 # ═══════════════════════════════════════════════════════════
 # Preprocessing & Augmentation
 # ═══════════════════════════════════════════════════════════
+AUG_POLICIES = {
+    # (max rotation in degrees, min brightness/contrast factor, max brightness/contrast factor)
+    "conservative": (5, 0.90, 1.10),
+    "moderate": (10, 0.85, 1.15),
+}
+
+
 def load_and_preprocess_sequence(seq_path, window_length, target_size,
-                                 augment=False, use_resnet_preprocess=False):
+                                 augment=False, use_resnet_preprocess=False,
+                                 aug_policy="moderate"):
     """
     Load a contiguous window of frames from a sequence folder.
 
@@ -199,9 +211,10 @@ def load_and_preprocess_sequence(seq_path, window_length, target_size,
 
     # Determine augmentation params (SAME for all frames in sequence)
     if augment:
-        rotation = random.uniform(-10, 10)  # conservative per reviewer
-        brightness = random.uniform(0.85, 1.15)
-        contrast = random.uniform(0.85, 1.15)
+        max_rot, b_lo, b_hi = AUG_POLICIES[aug_policy]
+        rotation = random.uniform(-max_rot, max_rot)
+        brightness = random.uniform(b_lo, b_hi)
+        contrast = random.uniform(b_lo, b_hi)
     else:
         rotation = 0.0
         brightness = 1.0
@@ -237,7 +250,8 @@ def load_and_preprocess_sequence(seq_path, window_length, target_size,
 
 
 def make_generator(seqs, window_length, target_size, batch_size,
-                   augment=False, use_resnet_preprocess=False):
+                   augment=False, use_resnet_preprocess=False,
+                   aug_policy="moderate"):
     """
     Balanced batch generator: each batch has ~50% positive, ~50% negative.
     """
@@ -258,6 +272,7 @@ def make_generator(seqs, window_length, target_size, batch_size,
             x = load_and_preprocess_sequence(
                 s["path"], window_length, target_size,
                 augment=augment, use_resnet_preprocess=use_resnet_preprocess,
+                aug_policy=aug_policy,
             )
             batch_x.append(x)
             batch_y.append(s["label"])
@@ -479,7 +494,7 @@ def run_patient_cv(args):
     print(f"  Backbone: {args.backbone} | Window: {args.window} | "
           f"Size: {args.target_size}x{args.target_size}")
     print(f"  Epochs: {args.epochs} | Batch: {args.batch_size} | "
-          f"LR: {args.lr} | Activation: {args.activation}")
+          f"LR: {args.lr} | Activation: {args.activation} | Augmentation: {args.augment}")
     print(f"{'='*65}\n")
 
     for fold_idx, (train_idx, test_idx) in enumerate(gkf.split(labels, labels, groups)):
@@ -517,7 +532,8 @@ def run_patient_cv(args):
         # Generators
         train_gen = make_generator(
             train_seqs, args.window, args.target_size, args.batch_size,
-            augment=True, use_resnet_preprocess=use_resnet,
+            augment=args.augment != "none", use_resnet_preprocess=use_resnet,
+            aug_policy=args.augment if args.augment != "none" else "moderate",
         )
         val_gen = make_generator(
             test_seqs, args.window, args.target_size, args.batch_size,
@@ -702,7 +718,8 @@ def run_patient_cv(args):
         f.write(f"Backbone: {args.backbone}\n")
         f.write(f"Window: {args.window} frames (~{args.window/25:.1f}s at 25fps)\n")
         f.write(f"Target size: {args.target_size}x{args.target_size}\n")
-        f.write(f"Epochs: {args.epochs} | LR: {args.lr} | Activation: {args.activation}\n\n")
+        f.write(f"Epochs: {args.epochs} | LR: {args.lr} | Activation: {args.activation} | "
+                f"Augmentation: {args.augment}\n\n")
         f.write(f"Overall Accuracy: {overall_acc:.4f}\n")
         f.write(f"Overall AUC: {overall_auc:.4f}\n")
         f.write(f"Overall Precision: {overall_prec:.4f}\n")
