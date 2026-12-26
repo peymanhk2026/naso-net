@@ -123,7 +123,7 @@ Weights for all 10 folds are archived on Zenodo: https://doi.org/10.5281/zenodo.
 | Model | Accuracy (%) | AUC (%) | F1 (%) |
 |---|---|---|---|
 | ResNet50 | 68.29 | 72.5¹ | 70.39 |
-| Naso-Net | 76.8 | 78.2 | 74.8 |
+| Naso-Net | 76.8 | 77.5 | 74.8 |
 
 ¹Baseline AUC for ResNet50 (spatial-only) measured on the same validation set.
 

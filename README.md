@@ -31,9 +31,9 @@ Naso-Net is a sequence-level deep learning model built on a **time-distributed R
 | Model    | Accuracy (%) | AUC (%)  | F1 (%) |
 |----------|-------------|----------|--------|
 | ResNet50 | 68.29       | 72.5     | 70.39  |
-| Naso-Net | 76.8        | 78.2     | 74.8   |
+| Naso-Net | 76.8        | 77.5     | 74.8   |
 
-Naso-Net outperforms the standard ResNet50, with accuracy increased by nearly 8.5 percentage points (from 68.29% to 76.8%) and AUC improved by 5.7 percentage points (from 72.5% to 78.2%). This improvement results from end-to-end temporal modelling: while ResNet50 exploits only spatial features in individual frames, Naso-Net's learned frame-weighting mechanism captures the dynamic sequence of velar movement, yielding greater discriminative power for VPP classification.
+Naso-Net outperforms the standard ResNet50, with accuracy increased by nearly 8.5 percentage points (from 68.29% to 76.8%) and AUC improved by 5.0 percentage points (from 72.5% to 77.5%). This improvement results from end-to-end temporal modelling: while ResNet50 exploits only spatial features in individual frames, Naso-Net's learned frame-weighting mechanism captures the dynamic sequence of velar movement, yielding greater discriminative power for VPP classification.
 
 **Primary reported WMV result** (128×128, no augmentation, window=45):
 - **Accuracy**: 76.8% [69.6%, 83.4%]
