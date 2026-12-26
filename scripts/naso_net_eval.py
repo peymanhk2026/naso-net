@@ -299,7 +299,7 @@ def run_ablation(args):
 
             train_gen = make_generator(
                 train_seqs, wlen, args.target_size, args.batch_size,
-                augment=True, use_resnet_preprocess=use_resnet,
+                augment=False, use_resnet_preprocess=use_resnet,
             )
 
             steps = max(10, len(train_seqs) // (args.batch_size * 2))
