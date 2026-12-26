@@ -570,7 +570,7 @@ def parse_args():
                    choices=["resnet", "light"])
     p.add_argument("--window", type=int, default=45)
     p.add_argument("--batch_size", type=int, default=8)
-    p.add_argument("--epochs", type=int, default=45)
+    p.add_argument("--epochs", type=int, default=60)
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--folds", type=int, default=10)
     p.add_argument("--seed", type=int, default=42)

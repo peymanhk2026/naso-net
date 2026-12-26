@@ -11,7 +11,7 @@ Uses identical settings to the ablation experiments:
   - 128×128 resolution, no augmentation (baseline config)
   - 10-fold patient-wise GroupKFold CV
   - 45-frame sliding window
-  - 50 max epochs, early stopping (patience=15)
+  - 60 max epochs, early stopping (patience=15)
   - OneCycleLR, batch size 8
   - Patient-level bootstrap CIs (1000 iterations)
 
@@ -57,7 +57,7 @@ DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "extracted_sequences"
 OUTPUT_DIR = Path(__file__).resolve().parents[1] / "weights" / "baseline_comparisons"
 TARGET_SIZE = 128
 WINDOW = 45
-EPOCHS = 50
+EPOCHS = 60
 BATCH_SIZE = 8
 LR = 1e-3
 N_FOLDS = 10
