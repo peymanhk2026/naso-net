@@ -285,7 +285,7 @@ def run_ablation(args):
         print(f"  Window Length: {wlen} frames (~{wlen/25:.1f}s at 25fps)")
         print(f"{'='*50}")
 
-        gkf = GroupKFold(n_splits=min(5, len(patients)))
+        gkf = GroupKFold(n_splits=min(10, len(patients)))
         fold_accs, fold_aucs = [], []
 
         for fold_idx, (train_idx, test_idx) in enumerate(gkf.split(labels, labels, groups)):
@@ -303,7 +303,7 @@ def run_ablation(args):
             )
 
             steps = max(10, len(train_seqs) // (args.batch_size * 2))
-            model.fit(train_gen, epochs=30, steps_per_epoch=steps, verbose=0)
+            model.fit(train_gen, epochs=60, steps_per_epoch=steps, verbose=0)
 
             y_true, y_prob = [], []
             for s in test_seqs:
