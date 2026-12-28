@@ -93,7 +93,7 @@ Weights for all 10 folds are archived on Zenodo: https://doi.org/10.5281/zenodo.
 | Patients | 24 |
 | Total frames | 93,315 |
 | Temporal sequences | 629 (322 closed = positive, label 1; 307 open = negative, label 0) |
-| Frame rate | ~30 fps (29.97–30 fps; all video frames used) |
+| Frame rate | ~30 fps |
 | Center | Single tertiary academic children's hospital |
 | Video type | Nasopharyngoscopy (NP) |
 
