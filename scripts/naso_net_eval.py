@@ -282,7 +282,7 @@ def run_ablation(args):
 
     for wlen in windows:
         print(f"\n{'='*50}")
-        print(f"  Window Length: {wlen} frames (~{wlen/25:.1f}s at 25fps)")
+        print(f"  Window Length: {wlen} frames (~{wlen/30:.1f}s at 30fps)")
         print(f"{'='*50}")
 
         gkf = GroupKFold(n_splits=min(10, len(patients)))
@@ -359,10 +359,10 @@ def run_ablation(args):
         # Add secondary x-axis for seconds
         ax3 = ax1.twiny()
         ax3.set_xlim(ax1.get_xlim())
-        sec_ticks = [w / 25 for w in ws]
+        sec_ticks = [w / 30 for w in ws]
         ax3.set_xticks(ws)
         ax3.set_xticklabels([f"{s:.1f}s" for s in sec_ticks])
-        ax3.set_xlabel("Window Length (seconds at 25fps)")
+        ax3.set_xlabel("Window Length (seconds at 30fps)")
 
         fig.suptitle("Impact of Temporal Sliding Window on Classification", y=1.02)
         lines1, labels1 = ax1.get_legend_handles_labels()

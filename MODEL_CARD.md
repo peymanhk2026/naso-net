@@ -54,7 +54,7 @@ Input: (batch, 45, H, W, 3) — 45-frame temporal window
 | Backbone | ResNet50 (ImageNet pretrained) |
 | Trainable layers | Last 20 of ResNet50 + all dense heads |
 | Input resolution | 128×128 / 160×160 (reviewer-compliant ablation runs) |
-| Temporal window | 45 frames (~1.8 seconds at 25 fps) |
+| Temporal window | 45 frames (~1.5 seconds at ~30 fps) |
 | Batch size | 8 |
 | Optimizer | Adam |
 | Learning rate | 1e-3 (max), 1e-4 (base) |
@@ -93,7 +93,7 @@ Weights for all 10 folds are archived on Zenodo: https://doi.org/10.5281/zenodo.
 | Patients | 24 |
 | Total frames | 93,315 |
 | Temporal sequences | 629 (322 closed = positive, label 1; 307 open = negative, label 0) |
-| Frame rate | 25 fps |
+| Frame rate | ~30 fps (29.97–30 fps; all video frames used) |
 | Center | Single tertiary academic children's hospital |
 | Video type | Nasopharyngoscopy (NP) |
 

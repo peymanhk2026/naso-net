@@ -21,7 +21,7 @@ Training:
   - Optional data augmentation (--augment none|conservative|moderate; default
     none = final model): rotation, brightness, contrast (no horizontal
     flips per reviewer concern about anatomy laterality)
-  - Adjustable temporal sliding window (default 45 frames ~1.8s at 25 fps)
+  - Adjustable temporal sliding window (default 45 frames ~1.5s at ~30 fps)
 
 Data layout expected:
   extracted_sequences/
@@ -716,7 +716,7 @@ def run_patient_cv(args):
         f.write(f"Naso-Net {n_folds}-Fold Patient-Wise CV Results\n")
         f.write(f"{'='*50}\n")
         f.write(f"Backbone: {args.backbone}\n")
-        f.write(f"Window: {args.window} frames (~{args.window/25:.1f}s at 25fps)\n")
+        f.write(f"Window: {args.window} frames (~{args.window/30:.1f}s at 30fps)\n")
         f.write(f"Target size: {args.target_size}x{args.target_size}\n")
         f.write(f"Epochs: {args.epochs} | LR: {args.lr} | Activation: {args.activation} | "
                 f"Augmentation: {args.augment}\n\n")

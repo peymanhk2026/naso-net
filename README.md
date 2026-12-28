@@ -133,7 +133,7 @@ python scripts/naso_net_train.py
 Key training parameters (configurable in script):
 - Resolution: 128×128 (default, final model) or 160×160 for the reviewer-compliant ablation runs
 - Augmentation: `--augment none` (default, final model), `conservative` or `moderate`
-- Sliding window: 45 frames (~1.8s at 25 fps)
+- Sliding window: 45 frames (~1.5 s at ~30 fps)
 - Max epochs: 60, early stopping patience: 15
 - Learning rate: 1e-3 with OneCycleLR
 - Cross-validation: 10-fold patient-wise (GroupKFold)
