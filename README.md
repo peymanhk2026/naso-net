@@ -75,8 +75,7 @@ naso-net/
 │       └── VPI2-4_sequence-jmin.json
 │
 ├── weights/
-│   ├── naso_net_fold1.weights.h5       # Git LFS copy, fold 1 (see "Trained Weights")
-│   └── naso_net_fold2.weights.h5       # Git LFS copy, fold 2 (see "Trained Weights")
+│   └── README.md                       # Pointer to the Zenodo record with the trained weights
 │
 └── results/
   └── frame_weight_analysis.png       # Frame weight visualization
@@ -145,7 +144,7 @@ Weights for all 10 cross-validation folds are archived on Zenodo:
 
 **https://doi.org/10.5281/zenodo.25578464** (files `naso_net_fold1.weights.h5` … `naso_net_fold10.weights.h5`, CC-BY-4.0, MD5 checksums listed on the record).
 
-The weights use the Naso-Net architecture (ResNet50 + WMV, 128×128, window = 45) and load with `build_naso_net_resnet()` followed by `load_weights()`. The `weights/` folder in this repository holds Git LFS copies of folds 1–2 only.
+The weights use the Naso-Net architecture (ResNet50 + WMV, 128×128, window = 45) and load with `build_naso_net_resnet()` followed by `load_weights()`. The weight files are not stored in this repository; download them from Zenodo into the `weights/` folder (see [weights/README.md](weights/README.md)).
 
 ### Evaluation
 
@@ -176,7 +175,7 @@ The dataset consists of 24 NP video clips from 24 pediatric patients (629 tempor
 
 **What is included in this repository:**
 - Expert annotation files (JSON) with temporal keyframes and bounding boxes
-- Trained model weights for all 10 folds (Zenodo, DOI 10.5281/zenodo.25578464; folds 1–2 also via Git LFS)
+- Trained model weights for all 10 folds (hosted on Zenodo, DOI 10.5281/zenodo.25578464)
 - All training and evaluation scripts
 
 **Controlled access:** Researchers interested in the de-identified video dataset for non-commercial research purposes may contact the CHOC Research Committee (van.hoang1@choc.org). Access will be granted subject to execution of an institutional data use agreement and IRB approval from the requesting institution.
